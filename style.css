@@ -1,0 +1,317 @@
+/* =========================
+   GLOBAL DESIGN TOKENS
+========================= */
+:root{
+  --primary-color: rgb(30, 58, 138);     /* #1e3a8a */
+  --secondary-color: rgb(255, 111, 97);  /* #ff6f61 */
+  --background-color: rgb(244, 246, 249);
+  --surface-color: rgb(255, 255, 255);
+  --text-color: rgb(51, 51, 51);
+
+  --font-family: "Segoe UI", Arial, sans-serif;
+  --font-weight: 400;
+  --heading-weight: 600;
+
+  --radius: 12px;
+  --shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   BASE
+========================= */
+*{ box-sizing: border-box; }
+
+body{
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: var(--font-weight);
+  line-height: 1.6;
+  background: var(--background-color);
+  color: var(--text-color);
+}
+
+/* Make images responsive by default */
+img{ max-width: 100%; height: auto; }
+
+/* Links */
+a{ color: var(--primary-color); }
+a:hover{ color: var(--secondary-color); }
+
+/* =========================
+   HEADER + NAV
+========================= */
+header{
+  background: var(--primary-color);
+  color: #fff;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.logo img{
+  border-radius: 10px;
+  display: block;
+}
+
+nav ul{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+nav a{
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+nav a:hover{
+  color: var(--secondary-color);
+  transition: 0.3s ease;
+}
+
+nav a:active{
+  color: #ffd2cc;
+}
+
+/* =========================
+   LAYOUT HELPERS
+========================= */
+main.page,
+main.personality-main,
+main.references-container{
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+section{
+  background: var(--surface-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin: 20px 0;
+}
+
+/* =========================
+   HERO
+========================= */
+#hero{
+  text-align: center;
+  background: var(--primary-color);
+  color: #fff;
+}
+
+#hero a.btn{
+  display: inline-block;
+  margin-top: 12px;
+  background: #fff;
+  color: var(--primary-color);
+  padding: 12px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+#hero a.btn:hover{
+  background: rgba(255,255,255,0.9);
+}
+
+/* =========================
+   BUTTON (if used)
+========================= */
+button{
+  background: var(--primary-color);
+  color: #fff;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+button:hover{ filter: brightness(1.05); }
+
+/* =========================
+   TABLES
+========================= */
+table{
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+th{
+  background: var(--primary-color);
+  color: #fff;
+  padding: 12px;
+  text-align: left;
+}
+
+td{
+  padding: 12px;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+/* =========================
+   RESUME PAGE
+========================= */
+.resume-layout{
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: flex;
+  gap: 24px;
+}
+
+.left-column, .right-column{ flex: 1; }
+
+.vision-mission .vm-container{
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.vision-box, .mission-box{
+  flex: 1;
+  min-width: 260px;
+  background: #f4f6f9;
+  border-radius: 12px;
+  padding: 16px;
+  transition: 0.25s ease;
+}
+
+.vision-box:hover, .mission-box:hover{
+  transform: translateY(-4px);
+}
+
+/* =========================
+   PERSONALITY PAGE
+========================= */
+.personality-section{
+  box-shadow: var(--shadow);
+}
+
+blockquote{
+  font-style: italic;
+  margin: 16px 0;
+  padding-left: 14px;
+  border-left: 4px solid var(--secondary-color);
+}
+
+/* =========================
+   STORYBOARD PAGE
+========================= */
+.storyboard-container{
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.story-box{
+  border: 2px solid var(--primary-color);
+  padding: 16px;
+  margin: 14px 0;
+  text-align: center;
+  font-weight: 600;
+  background: #fff;
+  border-radius: 10px;
+}
+
+.mobile-layout{
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.desktop-layout{
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.desktop-row{
+  display: flex;
+  gap: 16px;
+}
+
+.half{ flex: 1; }
+.full{ width: 100%; }
+
+.palette{
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.color{
+  flex: 1;
+  min-width: 180px;
+  padding: 16px;
+  text-align: center;
+  font-weight: 700;
+  border-radius: 12px;
+}
+
+.color.primary{ background: rgb(30, 58, 138); color: #fff; }
+.color.light{ background: rgb(244, 246, 249); }
+.color.dark{ background: rgb(51, 51, 51); color: #fff; }
+.color.white{ background: rgb(255, 255, 255); border: 1px solid #ccc; }
+
+/* =========================
+   REFERENCES PAGE
+========================= */
+.apa-list{
+  padding-left: 22px;
+}
+
+.apa-list li{
+  margin-bottom: 14px;
+}
+
+.apa-note{
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+  max-width: 1100px;
+  margin: 40px auto 0;
+  padding: 20px;
+  text-align: center;
+  opacity: 0.9;
+}
+
+/* =========================
+   RESPONSIVE
+   Base styles are mobile.
+========================= */
+
+/* >= 600px (tablet / large phone) */
+@media (min-width: 600px){
+  nav ul{
+    gap: 20px;
+  }
+}
+
+/* >= 950px (desktop) */
+@media (min-width: 950px){
+  /* Example: two-column layout inside main.page if needed */
+  /* Keep resume in two columns automatically (already flex) */
+}
+
+/* <= 900px: stack resume columns */
+@media (max-width: 900px){
+  .resume-layout{ flex-direction: column; }
+  .desktop-row{ flex-direction: column; }
+}
